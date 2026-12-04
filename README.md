@@ -10,9 +10,18 @@ Find the comments a channel never answered, export a video's comments to CSV or 
 ![Read-only](https://img.shields.io/badge/YouTube%20access-read--only-success.svg)
 [![Hosted version: ReplyDial](https://img.shields.io/badge/hosted%20version-replydial.com-2f8ff5.svg)](https://replydial.com)
 
-These are the open building blocks behind [**ReplyDial**](https://replydial.com), a hosted tool that gives YouTube creators one inbox of every unanswered comment, drafts a reply for each in their voice, and posts only what they approve. Don't want to run anything? The same checks are free in the browser at [replydial.com/tools](https://replydial.com/tools), no sign-in.
+These are the open building blocks behind [**ReplyDial**](https://replydial.com), a YouTube toolkit for creators, agencies and brands:
 
-[![ReplyDial home page: type a channel, see how many comments never got a reply](assets/replydial-home.png)](https://replydial.com)
+| ReplyDial tool | What it does | Open it |
+|---|---|---|
+| **Channel analyzer** | One page per YouTube channel: five scores, the three things to fix first, its niche, what it sells, and every brand that sponsored it, with the videos as evidence | [replydial.com/tools/channel-analyzer](https://replydial.com/tools/channel-analyzer), free, no sign-in |
+| **Discover** | Search YouTube channels by niche, keyword, size, country and posting pace; every result shows the brands that sponsored the channel | [replydial.com/tools/discover](https://replydial.com/tools/discover), first 10 results of any search free |
+| **Comment inbox** | Every unanswered comment on your own channel in one list, an AI draft for each, and nothing posted without your click | [replydial.com](https://replydial.com), 7-day free trial, no card |
+| **Free comment tools** | The checks in this repository, in the browser | [replydial.com/tools](https://replydial.com/tools), free, no sign-in |
+
+Details and screenshots of each: [ReplyDial: channel analyzer, Discover and comment inbox](#replydial-channel-analyzer-discover-and-comment-inbox).
+
+[![ReplyDial home page: enter a YouTube channel and get health scores, what to fix first, its niche and its sponsors](assets/replydial-home.png)](https://replydial.com)
 
 ## Contents
 
@@ -24,7 +33,12 @@ These are the open building blocks behind [**ReplyDial**](https://replydial.com)
 - [Replying to the comments you find](#replying-to-the-comments-you-find)
 - [Use it as a library](#use-it-as-a-library)
 - [Guides for developers](#guides-for-developers)
-- [The hosted version](#the-hosted-version)
+- [ReplyDial: channel analyzer, Discover and comment inbox](#replydial-channel-analyzer-discover-and-comment-inbox)
+  - [Channel analyzer for YouTube](#channel-analyzer-for-youtube)
+  - [Discover: YouTube channel search with sponsors](#discover-youtube-channel-search-with-sponsors)
+  - [Comment inbox](#comment-inbox)
+  - [Plans](#plans)
+  - [This repository or ReplyDial](#this-repository-or-replydial)
 - [FAQ](#faq)
 - [Roadmap](#roadmap)
 
@@ -232,22 +246,138 @@ Longer write-ups on the ReplyDial blog:
 - [How to find every unanswered comment on your YouTube channel](https://replydial.com/blog/find-unanswered-youtube-comments)
 - [Best YouTube comment tools in 2026: an honest comparison](https://replydial.com/blog/best-youtube-comment-tools)
 
-## The hosted version
+## ReplyDial: channel analyzer, Discover and comment inbox
 
-This repository is the toolkit. [**ReplyDial**](https://replydial.com) is the product built on the same foundations, for creators who want the result rather than the code.
+This repository is the open toolkit. [**ReplyDial**](https://replydial.com) is the hosted product built on the same foundations: the official YouTube Data API, public data, and nothing posted without a click. It has three parts.
 
-| | This repository | [ReplyDial](https://replydial.com) |
+| Part | Who it is for | Sign-in |
+|---|---|---|
+| [Channel analyzer](#channel-analyzer-for-youtube) | Creators checking their own channel; agencies and brands vetting a channel before a deal | None for the report |
+| [Discover](#discover-youtube-channel-search-with-sponsors) | Agencies and brands finding YouTube creators; creators finding the brands that pay channels like theirs | None for the first 10 results |
+| [Comment inbox](#comment-inbox) | Creators with a backlog of unanswered comments | Google sign-in, with your permission |
+
+### Channel analyzer for YouTube
+
+**[replydial.com/tools/channel-analyzer](https://replydial.com/tools/channel-analyzer)**: enter a channel handle or link and get a one-page report. Free, no sign-in, public data only.
+
+[![ReplyDial channel analyzer report for a YouTube channel: subscribers, videos, last upload, sponsors found, five health scores and the first thing to fix](assets/analyzer-report-scores.png)](https://replydial.com/tools/channel-analyzer)
+
+*A real report, run on the author's own channel on 3 December 2026.*
+
+**What the report shows**
+
+| Section | What you get |
+|---|---|
+| Five scores, 0 to 100 | Consistency, engagement, discoverability, commercial readiness and audience care, each with a plain label such as "Steady schedule" or "Sponsor-ready" |
+| Fix first | The three changes with the most effect, worked out from the numbers by fixed rules, with a "do this" line for each |
+| Sponsors | Every brand found on the channel's sponsored videos: how many videos, first and last date, whether the brand came back, and an example video to check |
+| Sponsor facts | How often the channel takes sponsors, when it was last sponsored, and whether it published a business contact |
+| Niche | ReplyDial's read of the videos against 21 niches with the share that matched, next to YouTube's own topic tags |
+| What it sells | For example a course, a membership or community, coaching or consulting, read from the descriptions |
+| Pace and format | Uploads in the last 30 and 90 days, long videos and Shorts, language and country |
+| Share and keep | Copy a link to the report or save it as a PDF; with an account, save it, download the CSV, compare two channels side by side, and put a channel on a watch list that is re-checked weekly |
+
+[![Sponsors section of a ReplyDial channel report: 7 sponsors, how many videos show a sponsor, which brands came back, and whether the channel takes sponsors regularly](assets/analyzer-sponsors.png)](https://replydial.com/tools/channel-analyzer)
+
+[![Every sponsor with the evidence: brand, number of videos, last date, disclosure and paid-promotion flag, and an example video](assets/analyzer-sponsor-evidence.png)](https://replydial.com/tools/channel-analyzer)
+
+[![Niche section of a ReplyDial channel report: the channel's niches by share of videos, YouTube's topic tags, last sponsored, uploads, formats and language](assets/analyzer-niche.png)](https://replydial.com/tools/channel-analyzer)
+
+**How it works**
+
+1. It looks up the channel and its newest 300 uploads through the YouTube Data API: titles, descriptions, tags, dates, view, like and comment counts, captions, YouTube's paid-promotion flag and the channel's topic tags.
+2. It reads the comment threads of the newest 5 long videos (up to 100 each) for audience care: did the channel reply, and how fast. Only counts are kept.
+3. A video counts as sponsored when YouTube flags it as paid promotion or its text discloses a sponsor. Links on those videos are followed through tracking redirects to the brand's real domain.
+4. Brands are grouped by name and domain and marked high, medium or possible confidence, so you can see how sure the match is.
+5. One report costs about 18 API quota units. It is reused for a day and deleted after 30 days.
+
+**What it does not do.** It has no access to YouTube Studio, so there is no revenue, watch time or audience data. The scores are ReplyDial's read of public numbers, explained on each report; they are not a YouTube metric. Without an account you get 3 fresh reports a day and the first three sponsors of each.
+
+Read more: [what the report shows and how to read it](https://replydial.com/blog/youtube-channel-analyzer-report-explained) · [who sponsored a YouTube channel, how to check before a deal](https://replydial.com/blog/who-sponsored-a-youtube-channel) · [the commercial readiness score on 66 channels](https://replydial.com/blog/sponsor-ready-youtube-channel-commercial-readiness-score) · [the discoverability score: tags, chapters, captions](https://replydial.com/blog/youtube-discoverability-score-tags-captions-chapters)
+
+### Discover: YouTube channel search with sponsors
+
+**[replydial.com/tools/discover](https://replydial.com/tools/discover)**: find YouTube channels by niche, size and sponsor. The first 10 results of every search are free, no sign-in.
+
+[![ReplyDial Discover: search YouTube channels by niche, keyword, brand or channel, with filters for subscribers, country, upload pace and sponsors](assets/discover-search.png)](https://replydial.com/tools/discover)
+
+On 4 December 2026 the inventory held 8,856 channels, 508 of them with a full report, and 3,048 sponsoring brands.
+
+**What you can search and filter**
+
+| Filter | Choices |
+|---|---|
+| Niche | 21 niches, from Cloud & DevOps, Programming and AI & data to Personal finance, Fitness, Gaming, Beauty and Real estate |
+| Keyword | A topic, a brand name or a channel name |
+| Subscribers | A minimum and a maximum, from 1K to 1M |
+| Country | Any country in the inventory |
+| Posting pace | 1, 2, 4 or 8 and more uploads in the last 30 days |
+| Switches | Has sponsors, business contact listed, full report only |
+| Sort | Most subscribers, most sponsors, commercial readiness, most uploads, most recently active, newest in the inventory |
+
+**What every result shows.** Size, country, niche, uploads in the last 30 days, the last upload, the brands found on the channel's newest videos, two of its scores, and whether the creator published a business contact. One click opens the full analyzer report.
+
+[![Discover results: YouTube channels in a niche, each with subscribers, country, upload pace, scores and the brands that sponsored it](assets/discover-results.png)](https://replydial.com/tools/discover)
+
+**The brand view.** Pick a brand and see every channel it sponsored, with the videos and dates. It answers "which channels does Hostinger, BetterHelp or Skillshare pay on YouTube?" from the videos themselves.
+
+**Campaigns, for agencies.** With an account, a shortlist becomes a campaign:
+
+| Step | What Campaigns does |
+|---|---|
+| Shortlist | Add a channel to a campaign from any search result, one campaign per client brief |
+| Pipeline | A status per channel: shortlisted, contacted, replied, negotiating, booked, declined, with dated notes |
+| Deals | The deliverable, due date, fee and paid date per sponsored video |
+| Proof | The live view count of the sponsored video, and a check that your link is in its description |
+| Tracking | A short link per deal that counts clicks from people, not bots |
+| Report | A CSV of the campaign: your statuses and deals next to the public numbers |
+
+**How the inventory is built.** Nothing is crawled. Every channel someone runs through the analyzer leaves one row, and a keyword the inventory cannot answer is searched on YouTube once and stored. Searching is a database query, so it is instant and spends no YouTube quota. Rows are deleted after 30 days without a fresh report. Sponsors are counted at high and medium confidence only.
+
+**What is free and what is paid.** The first 10 results of any search are free without sign-in. The full list, the brand view, similar channels, YouTube search on demand, pasting a list of handles, saved reports, campaigns and CSV export come with an account: free for 7 days, then on the Agency plans.
+
+Read more: [find sponsored YouTube channels in a niche in 10 minutes](https://replydial.com/blog/discover-sponsored-youtube-channels-by-niche) · [how to find brands that sponsor YouTube channels in your niche](https://replydial.com/blog/find-brands-that-sponsor-youtube-channels-in-your-niche) · [which brands sponsor Cloud & DevOps channels](https://replydial.com/blog/brands-sponsoring-cloud-devops-youtube-channels) · [which brands sponsor Programming channels](https://replydial.com/blog/brands-sponsoring-programming-youtube-channels) · [which brands sponsor AI & data channels](https://replydial.com/blog/brands-sponsoring-ai-data-youtube-channels) · [influencer discovery tool pricing for a small agency](https://replydial.com/blog/influencer-discovery-tool-pricing-for-a-small-agency)
+
+### Comment inbox
+
+**[replydial.com](https://replydial.com)**: every comment on your own channel that never got a reply, across all videos, newest first, with an AI draft for each in your voice. You edit, approve and post. Nothing is posted without your click, and the text goes out exactly as you wrote it.
+
+[![ReplyDial comment inbox: every unanswered YouTube comment on a channel in one list, with a drafted reply to approve](assets/comment-inbox.png)](https://replydial.com)
+
+| | This repository | ReplyDial comment inbox |
 |---|---|---|
 | Find unanswered comments | Last N videos, from the command line | Whole channel, one inbox, newest first, on your phone |
 | Remember what you dismissed | No | Yes, across devices |
 | Draft replies | No | AI drafts in your voice, per comment |
 | Post replies | No (read-only) | One click per approved reply, paced and capped |
 | Setup | Your own API key | Sign in with Google; access verified by Google |
-| Price | Free, MIT | Free plan; paid plans from $12 a month, 7-day trial |
 
-[![Free tools menu on replydial.com](assets/free-tools-menu.png)](https://replydial.com/tools)
+### Plans
 
-Start with the free checker, no sign-in: **[replydial.com](https://replydial.com)**
+Prices on 4 December 2026. The current list is at [replydial.com/pricing](https://replydial.com/pricing).
+
+| Plan | Price | For |
+|---|---|---|
+| Free tools and the analyzer report | $0, no sign-in | Anyone |
+| Trial | 7 days, no card | Everything, on Creator limits, including the agency features in Discover |
+| Creator | $12 a month, or $99 a year | Channels that answer their audience: 40 drafts and 40 posted replies a day |
+| Pro | $29 a month, or $249 a year | Busy channels: 100 drafts a day |
+| Agency | $79 a month, or $708 a year (launch price) | Agencies and brands: full search, brand view, campaigns, CSV, 100 fresh reports a day |
+| Agency Team | $249 a month, or $2,388 a year | Three accounts on one plan |
+
+After the 7 days the account pauses until you pick a plan. Nothing you saved is deleted.
+
+### This repository or ReplyDial
+
+| You want | Use |
+|---|---|
+| A script, a cron job, your own dashboard | This repository |
+| A quick check in the browser | The [free tools](https://replydial.com/tools) |
+| To know where a channel stands and who sponsors it | The [channel analyzer](https://replydial.com/tools/channel-analyzer) |
+| A list of channels in a niche with their sponsors | [Discover](https://replydial.com/tools/discover) |
+| To answer your own comments | The [comment inbox](https://replydial.com) |
+
+[![Free tools on replydial.com: unanswered comments checker, comments exporter, channel analyzer, Discover and YouTube API quota calculator](assets/free-tools.png)](https://replydial.com/tools)
 
 ## FAQ
 
@@ -257,6 +387,20 @@ No. It uses the public YouTube Data API v3 and follows the YouTube API Services 
 **Does the read-only part need access to my channel?**
 No. `unanswered` and `export` use an API key and read the same public comments anyone can see on youtube.com.
 
+**Is there a free YouTube channel analyzer?**
+Yes. The [ReplyDial channel analyzer](https://replydial.com/tools/channel-analyzer) gives a one-page report on any public channel without sign-in: five scores, what to fix first, its niche, and the brands that sponsored it. See [Channel analyzer for YouTube](#channel-analyzer-for-youtube).
+
+**How can I find out who sponsored a YouTube channel?**
+Run the channel through the analyzer. It reads YouTube's paid-promotion flag and the sponsor disclosures in the descriptions of the newest 300 videos, groups them by brand, and shows an example video for each so you can check it yourself.
+
+**How do I find YouTube channels in a niche that take sponsors?**
+Use [Discover](https://replydial.com/tools/discover): pick a niche, set a subscriber range, tick "Has sponsors". The first 10 results are free without sign-in. See [Discover](#discover-youtube-channel-search-with-sponsors).
+
+**Which channels has a brand sponsored on YouTube?**
+Discover's brand view lists every channel in the inventory that a brand sponsored, with the videos and dates. It needs an account; the first 7 days are free.
+
+**Is the analyzer or Discover code in this repository?**
+No. This repository holds the read-only comment tools. The analyzer and Discover run on replydial.com.
 **Can it reply to comments?**
 No. The toolkit is read-only on purpose; see [Replying to the comments you find](#replying-to-the-comments-you-find). For a fast, human-approved reply workflow use [ReplyDial](https://replydial.com).
 
